@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تحكيم مسابقات القرآن الكريم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 0;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1e3c72;
+            font-size: 1.05em;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(42, 82, 152, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 30px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 95%;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: #1e3c72;
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .criteria-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .criteria-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: #2a5298;
+        }
+
+        .criteria-card h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .criteria-card .score-info {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2a5298;
+        }
+
+        .criteria-card .btn-criteria {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .criteria-card .btn-criteria:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .criteria-card .btn-undo {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .criteria-card .btn-undo:hover {
+            background: #218838;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            box-shadow: 0 8px 20px rgba(42, 82, 152, 0.3);
+        }
+
+        .score-display .score-number {
+            font-size: 3em;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .students-table th {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .students-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .students-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            padding: 8px 12px;
+            font-size: 0.85em;
+            margin: 0;
+        }
+
+        .bulk-actions {
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            margin-bottom: -3px;
+        }
+
+        .tab-btn.active {
+            color: #2a5298;
+            border-bottom-color: #2a5298;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .setting-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .setting-card h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .setting-item input {
+            width: 100px;
+            margin: 0;
+        }
+
+        .setting-item .btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .setting-item .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .add-setting {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .add-setting input {
+            flex: 1;
+        }
+
+        .add-setting button {
+            padding: 10px 20px;
+            margin: 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e7f3ff 0%, #d4e9ff 100%);
+            border-right: 5px solid #2a5298;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #004085;
+            font-size: 1.05em;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-right: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #155724;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .navbar, .btn, .modal, .tabs, .bulk-actions, .action-buttons {
+                display: none !important;
+            }
+
+            .content {
+                box-shadow: none;
+                padding: 0;
+                background: white;
+            }
+
+            .print-section {
+                display: block;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .criteria-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 1.3em;
+            }
+
+            .navbar-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .criteria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .students-table {
+                font-size: 0.9em;
+            }
+
+            .students-table th, .students-table td {
+                padding: 8px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .print-section {
+            display: none;
+        }
+
+        .print-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 20px;
+        }
+
+        .print-header h1 {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .print-header p {
+            color: #666;
+            font-size: 1.05em;
+        }
+
+        .print-student {
+            page-break-inside: avoid;
+            margin-bottom: 50px;
+            border: 2px solid #1e3c72;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+
+        .print-student h2 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .print-info-table {
+            width: 100%;
+            margin-bottom: 25px;
+            border-collapse: collapse;
+        }
+
+        .print-info-table tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .print-info-table td {
+            padding: 12px;
+            font-size: 1em;
+        }
+
+        .print-info-table td:first-child {
+            font-weight: bold;
+            background: #f0f0f0;
+            width: 30%;
+        }
+
+        .print-criteria-section {
+            margin-top: 30px;
+            page-break-inside: avoid;
+        }
+
+        .print-criteria-section h3 {
+            color: #1e3c72;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 8px;
+        }
+
+        .print-criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .print-criteria-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            background: white;
+        }
+
+        .print-criteria-item strong {
+            display: block;
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .print-criteria-item .deduction {
+            font-size: 1.2em;
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .print-score-box {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .print-score-box .label {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .print-score-box .score {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        @media print {
+            .print-criteria-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .print-student {
+                page-break-inside: avoid;
+                border: 2px solid #1e3c72;
+            }
+        }
+
+        .voice-score-input {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ffc107;
+            margin-bottom: 25px;
+        }
+
+        .voice-score-input label {
+            color: #d39e00;
+        }
+
+        .voice-score-input input {
+            border-color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>📖 نظام تحكيم مسابقات القرآن الكريم</h1>
+        <div class="navbar-buttons">
+            <button class="btn-nav" onclick="switchTab('mainScreen')">🏠 الرئيسية</button>
+            <button class="btn-nav" onclick="switchTab('resultsScreen')">📊 النتائج</button>
+            <button class="btn-nav" onclick="switchTab('settingsScreen')">⚙️ الإعدادات</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="successMessage" class="success-message"></div>
+
+        <div class="content">
+            <!-- الشاشة الرئيسية -->
+            <div id="mainScreen" class="tab-content active">
+                <div class="info-box">
+                    ✨ <strong>مرحباً بك!</strong> ابدأ بإدخال بيانات المتسابق واختر الجانب المناسب ثم انقر على "نموذج التقييم"
+                </div>
+
+                <div class="form-group">
+                    <label for="reciterSelect">🎯 اختر الجانب:</label>
+                    <select id="reciterSelect" onchange="selectReciterFromSelect()">
+                        <option value="">-- اختر الجانب --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">👤 اسم المتسابق:</label>
+                    <input type="text" id="studentName" placeholder="أدخل اسم المتسابق كاملاً" onchange="saveFormData()">
+                </div>
+
+                <div class="form-group">
+                    <label for="birthYear">📅 سنة الميلاد:</label>
+                    <input type="number" id="birthYear" placeholder="مثال: 2007" min="1900" max="2024" onchange="saveFormData()">
+                </div>
+
+                <div class="form-group">
+                    <label for="judgeSelect">👨‍⚖️ اسم المحكم:</label>
+                    <input type="text" id="judgeSelect" placeholder="أدخل اسم المحكم" onchange="saveFormData()">
+                </div>
+
+                <button class="btn btn-success" style="width: 100%; font-size: 1.1em; padding: 16px;" onclick="openEvaluationForm()">📋 نموذج التقييم</button>
+            </div>
+
+            <!-- شاشة التقييم -->
+            <div id="evaluationScreen" class="tab-content">
+                <div style="background: linear-gradient(135deg, #e7f3ff 0%, #d4e9ff 100%); padding: 20px; border-radius: 10px; margin-bottom: 25px; border-right: 5px solid #2a5298;">
+                    <p style="margin-bottom: 10px;"><strong>🎯 الجانب:</strong> <span id="evalReciter" style="color: #2a5298; font-weight: bold;"></span></p>
+                    <p style="margin-bottom: 10px;"><strong>👤 المتسابق:</strong> <span id="evalStudent" style="color: #2a5298; font-weight: bold;"></span></p>
+                    <p style="margin-bottom: 10px;"><strong>📅 سنة الميلاد:</strong> <span id="evalBirthYear" style="color: #2a5298; font-weight: bold;"></span></p>
+                    <p><strong>👨‍⚖️ المحكم:</strong> <span id="evalJudge" style="color: #2a5298; font-weight: bold;"></span></p>
+                </div>
+
+                <div class="voice-score-input">
+                    <label for="voiceScore">🎤 درجة الصوت والأداء (من <span id="voiceMaxDisplay">10</span>):</label>
+                    <input type="number" id="voiceScore" min="0" placeholder="0" onchange="updateFinalScore()">
+                </div>
+
+                <h3 style="color: #1e3c72; margin: 30px 0 20px 0; text-align: center; font-size: 1.3em;">معايير التقييم</h3>
+                <div id="criteriaContainer"></div>
+
+                <div class="score-display">
+                    <div>النتيجة النهائية</div>
+                    <div class="score-number" id="finalScore">0</div>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap;">
+                    <button class="btn btn-success" style="flex: 1; font-size: 1.05em; padding: 14px;" onclick="saveStudent()">💾 حفظ النتيجة</button>
+                    <button class="btn btn-secondary" style="flex: 1; font-size: 1.05em; padding: 14px;" onclick="closeEvaluation()">❌ إلغاء</button>
+                </div>
+            </div>
+
+            <!-- شاشة النتائج -->
+            <div id="resultsScreen" class="tab-content">
+                <h2 style="color: #1e3c72; margin-bottom: 25px; font-size: 1.8em;">📊 النتائج والمتسابقون</h2>
+
+                <div class="bulk-actions">
+                    <button class="btn" onclick="selectAllStudents()">✓ تحديد الكل</button>
+                    <button class="btn btn-secondary" onclick="deselectAllStudents()">✗ إلغاء التحديد</button>
+                    <button class="btn btn-danger" onclick="deleteSelectedStudents()">🗑️ حذف المحددة</button>
+                </div>
+
+                <div id="studentsList"></div>
+            </div>
+
+            <!-- شاشة الإعدادات -->
+            <div id="settingsScreen" class="tab-content">
+                <h2 style="color: #1e3c72; margin-bottom: 25px; font-size: 1.8em;">⚙️ الإعدادات</h2>
+
+                <div class="settings-grid">
+                    <!-- إدارة الجوانب -->
+                    <div class="setting-card">
+                        <h3>🎯 إدارة الجوانب</h3>
+                        <div id="recitersList2"></div>
+                        <div class="add-setting">
+                            <input type="text" id="newReciter" placeholder="اسم الجانب الجديد">
+                            <button class="btn" onclick="addReciter()">إضافة</button>
+                        </div>
+                    </div>
+
+                    <!-- إدارة معايير التقييم -->
+                    <div class="setting-card">
+                        <h3>📋 معايير التقييم</h3>
+                        <div id="criteriaList"></div>
+                        <div class="add-setting">
+                            <input type="text" id="newCriteria" placeholder="اسم المعيار">
+                            <input type="number" id="newCriteriaScore" placeholder="الدرجة" min="0" max="100">
+                            <button class="btn" onclick="addCriteria()">إضافة</button>
+                        </div>
+                    </div>
+
+                    <!-- إدارة عدد الأسئلة -->
+                    <div class="setting-card">
+                        <h3>🔢 عدد الأسئلة</h3>
+                        <div id="questionsList"></div>
+                        <div class="add-setting">
+                            <input type="number" id="newQuestionCount" placeholder="عدد الأسئلة" min="1">
+                            <button class="btn" onclick="addQuestion()">إضافة</button>
+                        </div>
+                    </div>
+
+                    <!-- إعدادات درجة الصوت والأداء -->
+                    <div class="setting-card">
+                        <h3>🎤 درجة الصوت والأداء</h3>
+                        <div class="form-group">
+                            <label for="voiceScoreMax">أقصى درجة:</label>
+                            <input type="number" id="voiceScoreMax" min="0" max="100" onchange="updateVoiceScoreMax()">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-danger" onclick="resetAllData()">🗑️ حذف جميع البيانات</button>
+                    <button class="btn btn-info" onclick="exportData()">📥 تصدير البيانات</button>
+                    <button class="btn btn-info" onclick="importData()">📤 استيراد البيانات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الطباعة -->
+        <div id="printSection" class="print-section"></div>
+    </div>
+
+    <script>
+        // البيانات الافتراضية
+        const DEFAULT_DATA = {
+            reciters: [
+                'القرآن الكريم كاملاً',
+                'نصف القرآن الكريم',
+                'ربع القرآن الكريم',
+                'الأحقاف',
+                'قد سمع',
+                'عم'
+            ],
+            criteria: [
+                { name: 'تلعثم', score: 1 },
+                { name: 'إعادة', score: 1 },
+                { name: 'تردد', score: 1 },
+                { name: 'تنبيه', score: 1 },
+                { name: 'فتح', score: 1 },
+                { name: 'الأحكام الفرعية', score: 2 },
+                { name: 'الأحكام الأصلية', score: 2 },
+                { name: 'عدم اتقان الأصل', score: 2 },
+                { name: 'ترك الأصل', score: 2 },
+                { name: 'وقف لا يتم به المعنى', score: 1 },
+                { name: 'وقف قبيح', score: 1 }
+            ],
+            questions: {
+                'القرآن الكريم كاملاً': 4,
+                'نصف القرآن الكريم': 3,
+                'ربع القرآن الكريم': 3,
+                'الأحقاف': 2,
+                'قد سمع': 2,
+                'عم': 2
+            },
+            voiceScoreMax: 10,
+            students: []
+        };
+
+        let appData = { ...DEFAULT_DATA };
+        let currentStudent = null;
+        let currentEvaluation = {};
+
+        // تحميل البيانات من LocalStorage
+        function loadData() {
+            const saved = localStorage.getItem('quranCompetitionData');
+            if (saved) {
+                try {
+                    appData = JSON.parse(saved);
+                } catch (e) {
+                    console.error('خطأ في تحميل البيانات:', e);
+                    appData = { ...DEFAULT_DATA };
+                }
+            }
+            loadFormData();
+            renderUI();
+        }
+
+        // حفظ بيانات النموذج مؤقتاً
+        function saveFormData() {
+            const formData = {
+                reciter: document.getElementById('reciterSelect').value,
+                name: document.getElementById('studentName').value,
+                birthYear: document.getElementById('birthYear').value,
+                judge: document.getElementById('judgeSelect').value
+            };
+            sessionStorage.setItem('formData', JSON.stringify(formData));
+        }
+
+        // تحميل بيانات النموذج المحفوظة
+        function loadFormData() {
+            const saved = sessionStorage.getItem('formData');
+            if (saved) {
+                try {
+                    const formData = JSON.parse(saved);
+                    document.getElementById('reciterSelect').value = formData.reciter || '';
+                    document.getElementById('studentName').value = formData.name || '';
+                    document.getElementById('birthYear').value = formData.birthYear || '';
+                    document.getElementById('judgeSelect').value = formData.judge || '';
+                } catch (e) {
+                    console.error('خطأ في تحميل بيانات النموذج:', e);
+                }
+            }
+        }
+
+        // حفظ البيانات في LocalStorage
+        function saveData() {
+            localStorage.setItem('quranCompetitionData', JSON.stringify(appData));
+        }
+
+        // تحديث الواجهة
+        function renderUI() {
+            renderReciters();
+            renderStudents();
+            renderSettings();
+        }
+
+        // عرض الجوانب
+        function renderReciters() {
+            const select = document.getElementById('reciterSelect');
+            select.innerHTML = '<option value="">-- اختر الجانب --</option>';
+            appData.reciters.forEach(reciter => {
+                const option = document.createElement('option');
+                option.value = reciter;
+                option.textContent = reciter;
+                select.appendChild(option);
+            });
+        }
+
+        // اختيار جانب من القائمة المنسدلة
+        function selectReciterFromSelect() {
+            const reciter = document.getElementById('reciterSelect').value;
+            if (reciter) {
+                currentStudent = { reciter };
+                saveFormData();
+            }
+        }
+
+        // فتح نموذج التقييم
+        function openEvaluationForm() {
+            const name = document.getElementById('studentName').value.trim();
+            const birthYear = document.getElementById('birthYear').value.trim();
+            const judge = document.getElementById('judgeSelect').value.trim();
+
+            if (!currentStudent || !currentStudent.reciter) {
+                alert('اختر الجانب أولاً');
+                return;
+            }
+
+            if (!name) {
+                alert('أدخل اسم المتسابق');
+                return;
+            }
+
+            if (!birthYear || isNaN(birthYear)) {
+                alert('أدخل سنة الميلاد صحيحة');
+                return;
+            }
+
+            if (!judge) {
+                alert('أدخل اسم المحكم');
+                return;
+            }
+
+            currentStudent = {
+                ...currentStudent,
+                name,
+                birthYear: parseInt(birthYear),
+                judge,
+                id: Date.now()
+            };
+
+            currentEvaluation = {
+                voiceScore: 0,
+                criteriaDeductions: {}
+            };
+
+            renderEvaluationForm();
+            switchTab('evaluationScreen');
+        }
+
+        // عرض نموذج التقييم
+        function renderEvaluationForm() {
+            document.getElementById('evalReciter').textContent = currentStudent.reciter;
+            document.getElementById('evalStudent').textContent = currentStudent.name;
+            document.getElementById('evalBirthYear').textContent = currentStudent.birthYear;
+            document.getElementById('evalJudge').textContent = currentStudent.judge;
+            document.getElementById('voiceMaxDisplay').textContent = appData.voiceScoreMax;
+
+            const container = document.getElementById('criteriaContainer');
+            const rows = [];
+            let currentRow = [];
+
+            appData.criteria.forEach((criterion, index) => {
+                const deductions = currentEvaluation.criteriaDeductions[index] || 0;
+                
+                currentRow.push(`
+                    <div class="criteria-card">
+                        <h4>${criterion.name}</h4>
+                        <div class="score-info">الخصم: <span id="deduction-${index}">0</span>/${criterion.score}</div>
+                        <button class="btn-criteria" onclick="addDeduction(${index})">- خصم</button>
+                        <button class="btn-undo" onclick="undoDeduction(${index})">↶ تراجع</button>
+                    </div>
+                `);
+
+                // إنشاء صفوف: 4 في الصف الأول، 4 في الثاني، 3 في الثالث
+                if ((index + 1) % 4 === 0 || index === appData.criteria.length - 1) {
+                    rows.push(`<div class="criteria-grid">${currentRow.join('')}</div>`);
+                    currentRow = [];
+                }
+            });
+
+            container.innerHTML = rows.join('');
+            updateFinalScore();
+        }
+
+        // إضافة خصم
+        function addDeduction(index) {
+            if (!currentEvaluation.criteriaDeductions[index]) {
+                currentEvaluation.criteriaDeductions[index] = 0;
+            }
+            currentEvaluation.criteriaDeductions[index] += appData.criteria[index].score;
+            document.getElementById(`deduction-${index}`).textContent = currentEvaluation.criteriaDeductions[index];
+            updateFinalScore();
+        }
+
+        // التراجع عن الخصم
+        function undoDeduction(index) {
+            if (currentEvaluation.criteriaDeductions[index] > 0) {
+                currentEvaluation.criteriaDeductions[index] -= appData.criteria[index].score;
+                if (currentEvaluation.criteriaDeductions[index] < 0) {
+                    currentEvaluation.criteriaDeductions[index] = 0;
+                }
+                document.getElementById(`deduction-${index}`).textContent = currentEvaluation.criteriaDeductions[index];
+                updateFinalScore();
+            }
+        }
+
+        // تحديث النتيجة النهائية
+        function updateFinalScore() {
+            const voiceScore = parseFloat(document.getElementById('voiceScore').value) || 0;
+            const totalDeductions = Object.values(currentEvaluation.criteriaDeductions).reduce((a, b) => a + b, 0);
+            const remainingScore = 100 - appData.voiceScoreMax;
+            const finalScore = voiceScore + (remainingScore - totalDeductions);
+            
+            document.getElementById('finalScore').textContent = Math.max(0, finalScore).toFixed(2);
+        }
+
+        // حفظ الطالب
+        function saveStudent() {
+            const voiceScore = parseFloat(document.getElementById('voiceScore').value) || 0;
+
+            if (voiceScore < 0 || voiceScore > appData.voiceScoreMax) {
+                alert(`درجة الصوت والأداء يجب أن تكون بين 0 و ${appData.voiceScoreMax}`);
+                return;
+            }
+
+            const totalDeductions = Object.values(currentEvaluation.criteriaDeductions).reduce((a, b) => a + b, 0);
+            const remainingScore = 100 - appData.voiceScoreMax;
+            const finalScore = voiceScore + (remainingScore - totalDeductions);
+
+            const student = {
+                ...currentStudent,
+                voiceScore,
+                criteriaDeductions: currentEvaluation.criteriaDeductions,
+                finalScore: Math.max(0, finalScore),
+                timestamp: new Date().toLocaleString('ar-SA')
+            };
+
+            // تحديث أو إضافة الطالب
+            const existingIndex = appData.students.findIndex(s => s.id === student.id);
+            if (existingIndex >= 0) {
+                appData.students[existingIndex] = student;
+            } else {
+                appData.students.push(student);
+            }
+
+            saveData();
+            closeEvaluation();
+            showSuccessMessage('✅ تم حفظ النتيجة بنجاح!');
+            renderStudents();
+            switchTab('resultsScreen');
+        }
+
+        // إغلاق نموذج التقييم
+        function closeEvaluation() {
+            switchTab('mainScreen');
+            document.getElementById('studentName').value = '';
+            document.getElementById('birthYear').value = '';
+            document.getElementById('judgeSelect').value = '';
+            document.getElementById('voiceScore').value = '';
+            document.getElementById('reciterSelect').value = '';
+            currentStudent = null;
+            sessionStorage.removeItem('formData');
+        }
+
+        // عرض الطلاب والنتائج
+        function renderStudents() {
+            const container = document.getElementById('studentsList');
+
+            if (appData.students.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>📭 لا توجد نتائج حتى الآن</p>
+                        <p>ابدأ بإضافة متسابق جديد من الشاشة الرئيسية</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<table class="students-table"><thead><tr>';
+            html += '<th><input type="checkbox" onchange="toggleSelectAll(this)"></th>';
+            html += '<th>الاسم</th><th>الجانب</th><th>سنة الميلاد</th><th>المحكم</th><th>النتيجة</th><th>الإجراءات</th>';
+            html += '</tr></thead><tbody>';
+
+            appData.students.forEach((student, index) => {
+                html += `
+                    <tr>
+                        <td><input type="checkbox" class="student-checkbox" value="${index}"></td>
+                        <td><strong>${student.name}</strong></td>
+                        <td>${student.reciter}</td>
+                        <td>${student.birthYear}</td>
+                        <td>${student.judge}</td>
+                        <td><span style="background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%); color: white; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 1.1em;">${student.finalScore.toFixed(2)}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-info" onclick="editStudent(${index})">✏️ تعديل</button>
+                                <button class="btn" onclick="printStudentReport(${index})">🖨️ طباعة</button>
+                                <button class="btn btn-danger" onclick="deleteStudent(${index})">🗑️ حذف</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // تعديل الطالب
+        function editStudent(index) {
+            const student = appData.students[index];
+            currentStudent = { ...student };
+            currentEvaluation = {
+                voiceScore: student.voiceScore,
+                criteriaDeductions: { ...student.criteriaDeductions }
+            };
+
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('birthYear').value = student.birthYear;
+            document.getElementById('judgeSelect').value = student.judge;
+            document.getElementById('voiceScore').value = student.voiceScore;
+            document.getElementById('reciterSelect').value = student.reciter;
+
+            renderEvaluationForm();
+            switchTab('evaluationScreen');
+        }
+
+        // حذف الطالب
+        function deleteStudent(index) {
+            if (confirm('هل تريد حذف هذا الطالب؟')) {
+                appData.students.splice(index, 1);
+                saveData();
+                renderStudents();
+                showSuccessMessage('✅ تم حذف الطالب بنجاح!');
+            }
+        }
+
+        // حذف الطلاب المحددين
+        function deleteSelectedStudents() {
+            const checkboxes = document.querySelectorAll('.student-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('اختر طلاب للحذف');
+                return;
+            }
+
+            if (confirm(`هل تريد حذف ${checkboxes.length} طالب/ة؟`)) {
+                const indices = Array.from(checkboxes).map(cb => parseInt(cb.value)).sort((a, b) => b - a);
+                indices.forEach(index => appData.students.splice(index, 1));
+                saveData();
+                renderStudents();
+                showSuccessMessage('✅ تم حذف الطلاب المحددين!');
+            }
+        }
+
+        // تحديد الكل
+        function selectAllStudents() {
+            document.querySelectorAll('.student-checkbox').forEach(cb => cb.checked = true);
+        }
+
+        // إلغاء التحديد
+        function deselectAllStudents() {
+            document.querySelectorAll('.student-checkbox').forEach(cb => cb.checked = false);
+        }
+
+        // تبديل التحديد
+        function toggleSelectAll(checkbox) {
+            document.querySelectorAll('.student-checkbox').forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        // طباعة تقرير الطالب الفردي
+        function printStudentReport(index) {
+            const student = appData.students[index];
+            const age = new Date().getFullYear() - student.birthYear;
+
+            let html = `
+                <div class="print-header">
+                    <h1>تقرير نتيجة المتسابق</h1>
+                    <p>نظام تحكيم مسابقات القرآن الكريم</p>
+                    <p>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</p>
+                </div>
+
+                <div class="print-student">
+                    <h2>${student.name}</h2>
+                    
+                    <table class="print-info-table">
+                        <tr>
+                            <td>الجانب</td>
+                            <td>${student.reciter}</td>
+                        </tr>
+                        <tr>
+                            <td>سنة الميلاد</td>
+                            <td>${student.birthYear} (${age} سنة)</td>
+                        </tr>
+                        <tr>
+                            <td>المحكم</td>
+                            <td>${student.judge}</td>
+                        </tr>
+                        <tr>
+                            <td>درجة الصوت والأداء</td>
+                            <td>${student.voiceScore} من ${appData.voiceScoreMax}</td>
+                        </tr>
+                    </table>
+
+                    <div class="print-criteria-section">
+                        <h3>ملخص الأخطاء والخصومات</h3>
+                        <div class="print-criteria-grid">
+            `;
+
+            appData.criteria.forEach((criterion, index) => {
+                const deduction = student.criteriaDeductions[index] || 0;
+                if (deduction > 0) {
+                    html += `
+                        <div class="print-criteria-item">
+                            <strong>${criterion.name}</strong>
+                            <div class="deduction">-${deduction}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            // إذا لم تكن هناك خصومات
+            if (Object.values(student.criteriaDeductions).every(v => v === 0 || v === undefined)) {
+                html += `<div style="grid-column: 1/-1; text-align: center; padding: 20px; color: #28a745; font-weight: bold;">✅ لا توجد أخطاء - ممتاز!</div>`;
+            }
+
+            html += `
+                        </div>
+                    </div>
+
+                    <div class="print-score-box">
+                        <div class="label">النتيجة النهائية</div>
+                        <div class="score">${student.finalScore.toFixed(2)} / 100</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('printSection').innerHTML = html;
+            setTimeout(() => window.print(), 100);
+        }
+
+        // طباعة جميع نتائج الجانب
+        function printReciterResults(reciter) {
+            const students = appData.students.filter(s => s.reciter === reciter);
+
+            if (students.length === 0) {
+                alert('لا توجد نتائج لهذا الجانب');
+                return;
+            }
+
+            let html = `
+                <div class="print-header">
+                    <h1>نتائج جانب: ${reciter}</h1>
+                    <p>نظام تحكيم مسابقات القرآن الكريم</p>
+                    <p>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</p>
+                </div>
+            `;
+
+            students.forEach((student, i) => {
+                html += `
+                    <div class="print-student">
+                        <h2>${i + 1}. ${student.name}</h2>
+                        <table class="print-info-table">
+                            <tr>
+                                <td>سنة الميلاد</td>
+                                <td>${student.birthYear}</td>
+                            </tr>
+                            <tr>
+                                <td>المحكم</td>
+                                <td>${student.judge}</td>
+                            </tr>
+                            <tr>
+                                <td>درجة الصوت والأداء</td>
+                                <td>${student.voiceScore}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; background: #f0f0f0;">النتيجة النهائية</td>
+                                <td style="font-weight: bold; background: #f0f0f0; color: #2a5298; font-size: 1.1em;">${student.finalScore.toFixed(2)}</td>
+                            </tr>
+                        </table>
+                    </div>
+                `;
+            });
+
+            document.getElementById('printSection').innerHTML = html;
+            setTimeout(() => window.print(), 100);
+        }
+
+        // عرض رسالة النجاح
+        function showSuccessMessage(message) {
+            const msgBox = document.getElementById('successMessage');
+            msgBox.textContent = message;
+            msgBox.classList.add('show');
+            setTimeout(() => msgBox.classList.remove('show'), 3000);
+        }
+
+        // إدارة الإعدادات
+        function renderSettings() {
+            // الجوانب
+            const recitersList = document.getElementById('recitersList2');
+            recitersList.innerHTML = appData.reciters.map((reciter, index) => `
+                <div class="setting-item">
+                    <span>${reciter}</span>
+                    <button class="setting-item btn-delete" onclick="deleteReciter(${index})">حذف</button>
+                </div>
+            `).join('');
+
+            // معايير التقييم
+            const criteriaList = document.getElementById('criteriaList');
+            criteriaList.innerHTML = appData.criteria.map((criterion, index) => `
+                <div class="setting-item">
+                    <span>${criterion.name}</span>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" value="${criterion.score}" onchange="updateCriteriaScore(${index}, this.value)" style="width: 60px;">
+                        <button class="setting-item btn-delete" onclick="deleteCriteria(${index})">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // عدد الأسئلة
+            const questionsList = document.getElementById('questionsList');
+            questionsList.innerHTML = appData.reciters.map((reciter, index) => `
+                <div class="setting-item">
+                    <span>${reciter}</span>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" value="${appData.questions[reciter] || 0}" onchange="updateQuestions('${reciter}', this.value)" style="width: 80px;">
+                        <button class="setting-item btn-delete" onclick="deleteQuestion('${reciter}')">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // درجة الصوت والأداء
+            document.getElementById('voiceScoreMax').value = appData.voiceScoreMax;
+        }
+
+        // إضافة جانب
+        function addReciter() {
+            const input = document.getElementById('newReciter');
+            const name = input.value.trim();
+
+            if (!name) {
+                alert('أدخل اسم الجانب');
+                return;
+            }
+
+            if (appData.reciters.includes(name)) {
+                alert('هذا الجانب موجود بالفعل');
+                return;
+            }
+
+            appData.reciters.push(name);
+            appData.questions[name] = 2;
+            input.value = '';
+            saveData();
+            renderUI();
+            showSuccessMessage('✅ تم إضافة الجانب بنجاح!');
+        }
+
+        // حذف جانب
+        function deleteReciter(index) {
+            const reciter = appData.reciters[index];
+            if (confirm(`هل تريد حذف الجانب "${reciter}"؟`)) {
+                appData.reciters.splice(index, 1);
+                delete appData.questions[reciter];
+                saveData();
+                renderUI();
+                showSuccessMessage('✅ تم حذف الجانب!');
+            }
+        }
+
+        // إضافة معيار
+        function addCriteria() {
+            const nameInput = document.getElementById('newCriteria');
+            const scoreInput = document.getElementById('newCriteriaScore');
+            const name = nameInput.value.trim();
+            const score = parseFloat(scoreInput.value) || 0;
+
+            if (!name) {
+                alert('أدخل اسم المعيار');
+                return;
+            }
+
+            if (appData.criteria.some(c => c.name === name)) {
+                alert('هذا المعيار موجود بالفعل');
+                return;
+            }
+
+            appData.criteria.push({ name, score });
+            nameInput.value = '';
+            scoreInput.value = '';
+            saveData();
+            renderUI();
+            showSuccessMessage('✅ تم إضافة المعيار بنجاح!');
+        }
+
+        // تحديث درجة المعيار
+        function updateCriteriaScore(index, value) {
+            appData.criteria[index].score = parseFloat(value) || 0;
+            saveData();
+        }
+
+        // حذف معيار
+        function deleteCriteria(index) {
+            const criterion = appData.criteria[index];
+            if (confirm(`هل تريد حذف المعيار "${criterion.name}"؟`)) {
+                appData.criteria.splice(index, 1);
+                saveData();
+                renderUI();
+                showSuccessMessage('✅ تم حذف المعيار!');
+            }
+        }
+
+        // تحديث عدد الأسئلة
+        function updateQuestions(reciter, value) {
+            appData.questions[reciter] = parseInt(value) || 0;
+            saveData();
+        }
+
+        // إضافة عدد أسئلة جديد
+        function addQuestion() {
+            const countInput = document.getElementById('newQuestionCount');
+            const reciter = document.getElementById('reciterSelect').value;
+            const count = parseInt(countInput.value) || 0;
+
+            if (!reciter) {
+                alert('اختر جانب من القائمة الرئيسية أولاً');
+                return;
+            }
+
+            if (count <= 0) {
+                alert('أدخل عدد أسئلة صحيح');
+                return;
+            }
+
+            appData.questions[reciter] = count;
+            countInput.value = '';
+            saveData();
+            renderUI();
+            showSuccessMessage('✅ تم تحديث عدد الأسئلة!');
+        }
+
+        // حذف عدد الأسئلة
+        function deleteQuestion(reciter) {
+            if (confirm(`هل تريد حذف عدد الأسئلة للجانب "${reciter}"؟`)) {
+                appData.questions[reciter] = 0;
+                saveData();
+                renderUI();
+                showSuccessMessage('✅ تم حذف عدد الأسئلة!');
+            }
+        }
+
+        // تحديث درجة الصوت والأداء
+        function updateVoiceScoreMax() {
+            appData.voiceScoreMax = parseFloat(document.getElementById('voiceScoreMax').value) || 10;
+            saveData();
+            showSuccessMessage('✅ تم تحديث درجة الصوت والأداء!');
+        }
+
+        // تبديل التبويبات
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // حذف جميع البيانات
+        function resetAllData() {
+            if (confirm('هل تريد حذف جميع البيانات؟ هذا الإجراء لا يمكن التراجع عنه!')) {
+                appData = { ...DEFAULT_DATA };
+                saveData();
+                renderUI();
+                showSuccessMessage('✅ تم حذف جميع البيانات!');
+            }
+        }
+
+        // تصدير البيانات
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `quran-competition-${new Date().getTime()}.json`;
+            link.click();
+            showSuccessMessage('✅ تم تصدير البيانات!');
+        }
+
+        // استيراد البيانات
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        appData = imported;
+                        saveData();
+                        renderUI();
+                        showSuccessMessage('✅ تم استيراد البيانات بنجاح!');
+                    } catch (err) {
+                        alert('خطأ في استيراد الملف');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // إضافة زر طباعة الجانب في جدول النتائج
+        function addPrintReciterButton() {
+            const container = document.getElementById('studentsList');
+            if (appData.students.length > 0) {
+                const reciterGroups = {};
+                appData.students.forEach(student => {
+                    if (!reciterGroups[student.reciter]) {
+                        reciterGroups[student.reciter] = [];
+                    }
+                    reciterGroups[student.reciter].push(student);
+                });
+
+                let printButtons = '<div class="bulk-actions" style="margin-top: 25px;"><strong>طباعة الجوانب:</strong>';
+                Object.keys(reciterGroups).forEach(reciter => {
+                    printButtons += `<button class="btn" onclick="printReciterResults('${reciter}')">🖨️ ${reciter}</button>`;
+                });
+                printButtons += '</div>';
+
+                container.innerHTML += printButtons;
+            }
+        }
+
+        // تحميل البيانات عند بدء التطبيق
+        window.addEventListener('load', loadData);
+
+        // إعادة تحميل عند الرجوع من الطباعة
+        window.addEventListener('afterprint', () => {
+            document.getElementById('printSection').innerHTML = '';
+        });
+    </script>
+</body>
+</html>
